@@ -53,6 +53,9 @@ def check_source(doc, stats, mode, mars):
     if mars:
         if doc.get('textures') or doc.get('images'):
             raise ValueError('Mars pack supports untextured PBR materials only')
+        if any('COLOR_0' in primitive.get('attributes', {})
+               for mesh in doc.get('meshes', []) for primitive in mesh['primitives']):
+            raise ValueError('Mars pack requires named material colors; vertex color input is unsupported')
         for material in doc.get('materials', []):
             if material.get('alphaMode', 'OPAQUE') != 'OPAQUE' or material.get('doubleSided'):
                 raise ValueError('Mars pack supports opaque, single-sided PBR materials only')

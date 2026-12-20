@@ -31,7 +31,7 @@ python3 sculta-kit/sculta_kit.py build rover.sculta --out build/rover \
 
 - `--mode static` merges the entire scene into one mesh at the world origin.
 - `--mode rigid` makes one mesh per named scene root. Each root retains its pivot and transform. Group independently animated parts at the root level.
-- `--max-triangles`, `--max-meshes`, and `--max-primitives` fail the build when a specified budget is exceeded. A primitive is a triangle group with one material. It can require a separate draw call per render pass.
+- `--max-triangles`, `--max-meshes`, and `--max-primitives` fail the build when a specified budget is exceeded. A primitive is a triangle group with one material. It can require a separate draw call per render pass. Three.js GLTFLoader can create separate Mesh children for material primitives. For parts with the same PBR finish, use one white material and vertex colors (`vcolor`) in Sculta. Require `--max-primitives 1` for a single-draw static model.
 - `--mars-pack` also creates the Mars First Rain `fleet.bin` format (see below).
 
 The `optimize` command accepts an existing GLB instead of a `.sculta` source:
@@ -59,7 +59,7 @@ Use the merged GLB in Three.js, Godot, or a Unity GLB importer. Inspect the resu
 
 Supply `--mars-pack` for assets consumed through the game's `signal/fleet.js` decoder. The binary stores the same compressed vertex layout and PBR fields as `fleet.bin`. It is a standalone model pack with named assemblies. Decode it with the existing fleet decoder and map group names to the game pivots. For wheels, the local X axis is the roll axis. Sculta's upstream geometry is Z up. Mars consumes Y up, +Z forward. Author the rover nose toward -Y in Sculta.
 
-Each rigid part uses one material in the game shader and one indexed draw per pass. The pack supports untextured, opaque, single-sided PBR materials, 16-bit indices, millimetre positions within ±32.767 m per pivot, and at most 256 palette entries. The game uses base color for emission. Read `mars.emission_approximations` in the report for materials with a different source emission color. Ambient occlusion is set to full visibility in the pack. Check the in-game appearance under the actual lighting.
+Each rigid part uses one material in the game shader and one indexed draw per pass. Use named material colors for the Mars pack. Source vertex colors are unsupported and cause a validation error. The pack supports untextured, opaque, single-sided PBR materials, 16-bit indices, millimetre positions within ±32.767 m per pivot, and at most 256 palette entries. The game uses base color for emission. Read `mars.emission_approximations` in the report for materials with a different source emission color. Ambient occlusion is set to full visibility in the pack. Check the in-game appearance under the actual lighting.
 
 ## Limits and checks
 

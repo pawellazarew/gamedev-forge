@@ -10,7 +10,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT))
 from glb import check_budget, load_glb, scene_stats
-from sculta_kit import blender, sculta
+from sculta_kit import blender, check_source, sculta
 
 
 def example_doc():
@@ -46,6 +46,12 @@ class StatsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'cyclic'):
             scene_stats(doc)
 
+    def test_mars_vertex_colors_rejected(self):
+        doc = example_doc()
+        doc['meshes'][0]['primitives'][0]['attributes'] = {'COLOR_0': 1}
+        with self.assertRaisesRegex(ValueError, 'vertex color'):
+            check_source(doc, scene_stats(doc), 'rigid', True)
+
     def test_header_truncation(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / 'bad.glb'
@@ -78,9 +84,13 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(report['after']['mesh_nodes'], 3)
         self.assertEqual(report['after']['triangles'], report['before']['triangles'])
         self.assertEqual(report['after']['roots'], ['Chassis', 'Wheel_L', 'Wheel_R'])
+        glb = load_glb(out / 'model.glb')
+        root_nodes = {glb['nodes'][i]['name']: glb['nodes'][i] for i in glb['scenes'][0]['nodes']}
         for name, x in [('Wheel_L', -.65), ('Wheel_R', .65)]:
             self.assertAlmostEqual(report['pivots_gltf_y_up'][name][0], x, places=5)
             self.assertAlmostEqual(report['pivots_gltf_y_up'][name][1], .3, places=5)
+            self.assertAlmostEqual(root_nodes[name]['translation'][0], x, places=5)
+            self.assertAlmostEqual(root_nodes[name]['translation'][1], .3, places=5)
         pack = zlib.decompress((out / 'model.mars.bin').read_bytes())
         size = struct.unpack_from('<H', pack)[0]
         _, parts = json.loads(pack[2:2 + size])
