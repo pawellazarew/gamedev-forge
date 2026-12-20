@@ -25,4 +25,5 @@ Skills refer to tools at tools/game-forge. Place the repository there
 or create symlinks:
   ln -s "$HERE/game-forge"  "$TARGET/tools/game-forge"
   ln -s "$HERE/blender-kit" "$TARGET/tools/blender-kit"
+  ln -s "$HERE/sculta-kit" "$TARGET/tools/sculta-kit"
 INFO

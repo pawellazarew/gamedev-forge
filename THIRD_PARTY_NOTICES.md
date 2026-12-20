@@ -12,3 +12,7 @@ and remain under their respective licenses.
 The optional BlenderMCP installer downloads an add-on from
 [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp). It is not vendored
 here. The installer pins a revision and verifies its SHA-256 before installation.
+
+Sculta is an optional external program licensed under GPL-3.0.
+`sculta-kit/install_sculta.py` downloads its pinned official release and
+verifies the archive SHA-256. Sculta binaries and source are not vendored here.
