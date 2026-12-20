@@ -2,7 +2,7 @@
 
 **English** | [Русский](README.ru.md)
 
-Local tools for testing web games and building game assets with Blender.
+Local tools for testing web games and building game assets with Blender and Sculta.
 Made for short feedback loops: run the game, inspect screenshots, measure it,
 change one thing, and run it again.
 
@@ -10,6 +10,8 @@ change one thing, and run it again.
   checks performance budgets and simulates game balance through an adapter.
 - **[blender-kit](blender-kit/README.md)** renders model previews and bakes 3D models
   into transparent sprite atlases with Phaser-compatible JSON.
+- **[sculta-kit](sculta-kit/README.md)** builds procedural hard-surface models,
+  merges rigid assemblies, and checks triangle and primitive budgets before import.
 - **[Optional agent helpers](claude/)** provide Claude Code skills and review prompts.
   The command-line tools work independently of any AI service or API key.
 

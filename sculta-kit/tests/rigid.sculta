@@ -1,0 +1,8 @@
+# Two moving assemblies share an instanced prototype.
+body = box(1.0,0.8,0.4) | color(0.9,0.6,0.1) | group("Chassis",pivot=(0,0,0))
+_wheel = cyl(0.3,0.2,segs=12,axis=x) | color(0.15,0.15,0.18)
+_hub = cyl(0.11,0.22,segs=8,axis=x) | color(0.9,0.6,0.1)
+left = inst(_wheel,at=[(-0.65,0,0.3)],group="Wheel_L",name="Tire_L")
+left_hub = _hub | move(-0.65,0,0.3) | group("Wheel_L",pivot=(-0.65,0,0.3))
+right = inst(_wheel,at=[(0.65,0,0.3)],group="Wheel_R",name="Tire_R")
+right_hub = _hub | move(0.65,0,0.3) | group("Wheel_R",pivot=(0.65,0,0.3))

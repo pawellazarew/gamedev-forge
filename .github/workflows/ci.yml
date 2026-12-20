@@ -29,7 +29,10 @@ jobs:
       - name: Check shell and Python syntax
         run: |
           bash -n blender-kit/*.sh install.sh
-          python3 -m py_compile blender-kit/*.py
+          python3 -m py_compile blender-kit/*.py sculta-kit/*.py
+
+      - name: Sculta kit tests
+        run: python3 -m unittest discover -s sculta-kit/tests -v
 
       - name: Unit tests
         working-directory: game-forge
